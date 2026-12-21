@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://clnmgu1kb3q00"]
+
+[ext_resource type="Script" uid="uid://6a50vhno5tdh" path="res://Scripts/gui/exploration_hud.gd" id="1_5tbna"]
+[ext_resource type="Script" uid="uid://bqhoivaoywjq3" path="res://Scripts/gui/radar.gd" id="2_8i0fe"]
+[ext_resource type="Script" uid="uid://wgup1nyfqf61" path="res://Scripts/gui/passive_scanner.gd" id="3_40svk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u5jo"]
+bg_color = Color(0.03137255, 0.05882353, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.105882354, 0.50980395, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ExplorationHUD" type="CanvasLayer" unique_id=475625092]
+script = ExtResource("1_5tbna")
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=1581009772]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -93.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0u5jo")
+
+[node name="Margin" type="MarginContainer" parent="MainPanel" unique_id=2115235356]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="VBoxContainer" parent="MainPanel/Margin" unique_id=565529733]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MainPanel/Margin/Content" unique_id=635307112]
+layout_mode = 2
+
+[node name="ScannerTitle" type="Label" parent="MainPanel/Margin/Content/Header" unique_id=375239522]
+layout_mode = 2
+text = "EXPLORATION SCANNER"
+
+[node name="ScannerStatus" type="Label" parent="MainPanel/Margin/Content/Header" unique_id=169248669]
+layout_mode = 2
+text = "// ACTIVE"
+
+[node name="Separator" type="HSeparator" parent="MainPanel/Margin/Content" unique_id=1646244862]
+layout_mode = 2
+
+[node name="RadarContainer" type="Control" parent="MainPanel/Margin/Content" unique_id=722513584]
+custom_minimum_size = Vector2(340, 210)
+layout_mode = 2
+
+[node name="Radar" type="Control" parent="MainPanel/Margin/Content/RadarContainer" unique_id=1706865469]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_8i0fe")
+
+[node name="ContactTitle" type="Label" parent="MainPanel/Margin/Content" unique_id=104132564]
+layout_mode = 2
+text = "DETECTED CONTACTS"
+
+[node name="ContactList" type="VBoxContainer" parent="MainPanel/Margin/Content" unique_id=1542429127]
+layout_mode = 2
+
+[node name="Footer" type="Label" parent="MainPanel/Margin/Content" unique_id=1851912139]
+layout_mode = 2
+text = "PASSIVE SENSOR ARRAY // ONLINE"
+
+[node name="DetectionSystem" type="Node2D" parent="." unique_id=405920064]
+script = ExtResource("3_40svk")
+detection_radius = 3000.0
+scan_interval = 0.7

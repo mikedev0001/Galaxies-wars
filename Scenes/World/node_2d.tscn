@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dj7vlwcn5bycf"]
+
+[ext_resource type="PackedScene" uid="uid://87kns86xail8" path="res://Scenes/Player/player_ship.tscn" id="1_8tqil"]
+[ext_resource type="Script" uid="uid://d3usp7mw361nt" path="res://Scripts/World/nebula_layer.gd" id="1_313g3"]
+[ext_resource type="Script" uid="uid://bwb2bly7t0uin" path="res://Scripts/World/star_layer.gd" id="2_22wou"]
+[ext_resource type="Script" uid="uid://c50jcs57ehu2l" path="res://Scripts/World/dust_layer.gd" id="2_313g3"]
+[ext_resource type="Script" uid="uid://cfosspt5ttj6r" path="res://Scripts/World/fine_dust_layer.gd" id="4_fi1t1"]
+[ext_resource type="PackedScene" uid="uid://dud0tpk18pail" path="res://Scenes/DeveloperHUD/DeveloperHUD.tscn" id="6_pehve"]
+[ext_resource type="PackedScene" uid="uid://cwdvaivhglqis" path="res://Scenes/World/AsteroidSystem.tscn" id="7_0u5jo"]
+
+[node name="WorldEnvironment2D" type="Node2D" unique_id=767172331]
+
+[node name="Background" type="ColorRect" parent="." unique_id=2013336510]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NebulaLayer" type="Node2D" parent="." unique_id=882857135]
+script = ExtResource("1_313g3")
+
+[node name="FarClouds" type="Node2D" parent="NebulaLayer" unique_id=1018436406]
+
+[node name="MidClouds" type="Node2D" parent="NebulaLayer" unique_id=1031582479]
+
+[node name="NearClouds" type="Node2D" parent="NebulaLayer" unique_id=1279605280]
+
+[node name="StarLayer" type="Node2D" parent="." unique_id=1906047065]
+script = ExtResource("2_22wou")
+
+[node name="DustLayer" type="Node2D" parent="." unique_id=1402009258]
+script = ExtResource("2_313g3")
+
+[node name="FineDustLayer" type="Node2D" parent="." unique_id=328157426]
+script = ExtResource("4_fi1t1")
+
+[node name="PlayerShip" parent="." unique_id=996044102 instance=ExtResource("1_8tqil")]
+position = Vector2(315, 161)
+
+[node name="DeveloperHUD" parent="." unique_id=1057918511 instance=ExtResource("6_pehve")]
+ship_path = NodePath("../PlayerShip")
+camera_path = NodePath("../PlayerShip")
+
+[node name="AsteroidSystem" parent="." unique_id=1716362570 instance=ExtResource("7_0u5jo")]

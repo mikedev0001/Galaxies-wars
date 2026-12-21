@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cwdvaivhglqis"]
+
+[ext_resource type="Script" uid="uid://frtktvykv25e" path="res://Scripts/World/asteroid_system.gd" id="1_jafxu"]
+
+[node name="AsteroidSystem" type="Node2D" unique_id=1716362570]
+script = ExtResource("1_jafxu")
+asteroid_folder = "res://Sprites/Astroids"
+min_asteroids_per_chunk = 6
+max_scale = 0.6

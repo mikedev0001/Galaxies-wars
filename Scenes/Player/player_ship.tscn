@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://87kns86xail8"]
+
+[ext_resource type="Script" uid="uid://de55vwge73d00" path="res://Scripts/Player/player_ship.gd" id="1_m36ir"]
+[ext_resource type="Texture2D" uid="uid://b8eyhpetujgdb" path="res://Sprites/Player/Ship.png" id="2_5m38m"]
+[ext_resource type="PackedScene" uid="uid://clnmgu1kb3q00" path="res://Scenes/GUI/exploration_hud.tscn" id="3_5m38m"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m36ir"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_rnbsd"]
+offsets = PackedFloat32Array(0, 0.48255813, 0.6104651, 1)
+colors = PackedColorArray(0.20784314, 0.9372549, 1, 1, 0.3882353, 0.3882353, 1, 1, 0.09019608, 0.41960785, 1, 1, 0, 0, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m36ir"]
+gradient = SubResource("Gradient_rnbsd")
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rnbsd"]
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 12.0
+initial_velocity_min = 90.0
+initial_velocity_max = 180.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.14999999
+scale_max = 0.39999998
+color = Color(0.25109947, 0.7486651, 1, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hylfh"]
+radius = 16.0
+height = 116.0
+
+[node name="PlayerShip" type="CharacterBody2D" unique_id=996044102]
+script = ExtResource("1_m36ir")
+forward_speed = null
+reverse_speed = null
+strafe_speed = null
+forward_acceleration = null
+boost_acceleration = null
+reverse_acceleration = null
+strafe_acceleration = null
+friction = null
+boost_multiplier = null
+mouse_deadzone = null
+rotation_smoothing = null
+max_bank_angle = null
+banking_smoothing = null
+
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=1214559179]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_5m38m")
+
+[node name="EngineLeft" type="GPUParticles2D" parent="." unique_id=44239446]
+material = SubResource("CanvasItemMaterial_m36ir")
+position = Vector2(-23.05, 49.16)
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_m36ir")
+lifetime = 0.25
+randomness = 0.15
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_rnbsd")
+
+[node name="EngineRight" type="GPUParticles2D" parent="." unique_id=942576146]
+material = SubResource("CanvasItemMaterial_m36ir")
+position = Vector2(23.05, 49.16)
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_m36ir")
+lifetime = 0.25
+randomness = 0.15
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_rnbsd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=276110057]
+zoom = Vector2(0.8, 0.8)
+limit_enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356672568]
+shape = SubResource("CapsuleShape2D_hylfh")
+
+[node name="ExplorationHUD" parent="." unique_id=475625092 instance=ExtResource("3_5m38m")]

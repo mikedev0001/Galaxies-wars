@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dud0tpk18pail"]
+
+[ext_resource type="Script" uid="uid://cc2rry21siig3" path="res://Scripts/DeveloperHUD/developer_hud.gd" id="1_l20h5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.03137255, 0.050980393, 0.09411765, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15294118, 0.78431374, 0.9098039, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="SystemFont" id="SystemFont_pixel"]
+font_names = PackedStringArray("Cascadia Mono", "Lucida Console", "Consolas", "Monospace")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_separator"]
+color = Color(0.15294118, 0.78431374, 0.9098039, 0.55)
+
+[node name="DeveloperHUD" type="CanvasLayer" unique_id=834020982]
+script = ExtResource("1_l20h5")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=385077578]
+custom_minimum_size = Vector2(320, 0)
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 338.0
+offset_bottom = 18.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=952206821]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin" unique_id=734936419]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Panel/Margin/Content" unique_id=1364730405]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15294118, 0.78431374, 0.9098039, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 16
+text = "GALACTIC FRONTIER // DEV"
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Content" unique_id=1695038023]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_separator")
+
+[node name="PerformanceTitle" type="Label" parent="Panel/Margin/Content" unique_id=1991474384]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20784314, 0.79607844, 0.91764706, 1)
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12
+text = "PERFORMANCE"
+
+[node name="PerformanceInfo" type="Label" parent="Panel/Margin/Content" unique_id=1294892630]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8352941, 0.8980392, 0.9411765, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12
+
+[node name="ShipTitle" type="Label" parent="Panel/Margin/Content" unique_id=707883982]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20784314, 0.79607844, 0.91764706, 1)
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12
+text = "SHIP TELEMETRY"
+
+[node name="ShipInfo" type="Label" parent="Panel/Margin/Content" unique_id=1977931540]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8352941, 0.8980392, 0.9411765, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12
+
+[node name="WorldTitle" type="Label" parent="Panel/Margin/Content" unique_id=809358338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20784314, 0.79607844, 0.91764706, 1)
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12
+text = "WORLD"
+
+[node name="WorldInfo" type="Label" parent="Panel/Margin/Content" unique_id=816089976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8352941, 0.8980392, 0.9411765, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = SubResource("SystemFont_pixel")
+theme_override_font_sizes/font_size = 12

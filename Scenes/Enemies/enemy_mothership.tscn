@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://03asvfmqkbfn"]
+
+[ext_resource type="Texture2D" uid="uid://sq4dej0dsqxu" path="res://Sprites/Enemy Ships/Ship1.png" id="1_651l2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yu1i"]
+size = Vector2(1853, 193.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_40svk"]
+radius = 351.09116
+
+[node name="EnemyMothership" type="CharacterBody2D" unique_id=1218586395]
+
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=598064373]
+texture = ExtResource("1_651l2")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=997296572]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=59946979]
+position = Vector2(-19.49997, 0.5)
+shape = SubResource("RectangleShape2D_7yu1i")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DetectionArea" unique_id=80259770]
+position = Vector2(239, 3)
+shape = SubResource("CircleShape2D_40svk")
