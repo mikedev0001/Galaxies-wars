@@ -40,36 +40,49 @@ func update_detection() -> void:
 
 	var current_contacts: Dictionary = {}
 
-	var targets: Array[Node] = get_tree().get_nodes_in_group(
-		"exploration_objects"
-	)
+	var target_groups: Array[String] = [
+		"exploration_objects",
+		"enemy_motherships",
+		"interception_ships"
+	]
 
-	for target_node: Node in targets:
-		if not is_instance_valid(target_node):
-			continue
+	for group_name: String in target_groups:
+		var targets: Array[Node] = get_tree().get_nodes_in_group(group_name)
 
-		if not (target_node is Node2D):
-			continue
+		for target_node: Node in targets:
+			if not is_instance_valid(target_node):
+				continue
 
-		var target: Node2D = target_node as Node2D
+			if not target_node is Node2D:
+				continue
 
-		if target == ship:
-			continue
+			var target: Node2D = target_node as Node2D
 
-		var distance: float = ship.global_position.distance_to(
-			target.global_position
-		)
+			if target == ship:
+				continue
 
-		if distance > detection_radius:
-			continue
+			var distance: float = ship.global_position.distance_to(
+				target.global_position
+			)
 
-		var target_id: int = target.get_instance_id()
+			if distance > detection_radius:
+				continue
 
-		current_contacts[target_id] = {
-			"target": target,
-			"distance": distance,
-			"position": target.global_position
-		}
+			var contact_type: String = "asteroid"
+
+			if target.is_in_group("enemy_motherships"):
+				contact_type = "mothership"
+			elif target.is_in_group("interception_ships"):
+				contact_type = "interceptor"
+
+			var target_id: int = target.get_instance_id()
+
+			current_contacts[target_id] = {
+				"target": target,
+				"distance": distance,
+				"position": target.global_position,
+				"type": contact_type
+			}
 
 	detected_contacts = current_contacts
 

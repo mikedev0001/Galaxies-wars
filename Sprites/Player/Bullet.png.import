@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8eyhpetujgdb"
-path="res://.godot/imported/Ship.png-052cde8b0f2fc2c46acf1bd754670068.ctex"
+uid="uid://bcbbx7rlu1dvh"
+path="res://.godot/imported/Bullet.png-e75a8faf122a06181e1a78a6c8b725dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Player/Ship.png"
-dest_files=["res://.godot/imported/Ship.png-052cde8b0f2fc2c46acf1bd754670068.ctex"]
+source_file="res://Sprites/Player/Bullet.png"
+dest_files=["res://.godot/imported/Bullet.png-e75a8faf122a06181e1a78a6c8b725dc.ctex"]
 
 [params]
 

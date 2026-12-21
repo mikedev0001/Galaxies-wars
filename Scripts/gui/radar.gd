@@ -10,7 +10,8 @@ extends Control
 @export var background_color: Color = Color("#071522")
 @export var ring_color: Color = Color("#24566A")
 @export var grid_color: Color = Color("#18394B")
-@export var contact_color: Color = Color("#48DDF5")
+@export var asteroid_color: Color = Color("#48DDF5")
+@export var enemy_color: Color = Color("#FF304F")
 @export var player_color: Color = Color.WHITE
 @export var sweep_color: Color = Color(0.15, 0.8, 1.0, 0.10)
 
@@ -39,59 +40,43 @@ func _draw() -> void:
 	if radius <= 0.0:
 		return
 
-	# Background.
 	draw_circle(center, radius, background_color)
 
-	# Radar rings.
+	# Radar rings
 	for i: int in range(1, 4):
 		var ring_radius: float = radius * float(i) / 3.0
+		draw_arc(center, ring_radius, 0.0, TAU, 96, ring_color, 1.0, true)
 
-		draw_arc(
-			center,
-			ring_radius,
-			0.0,
-			TAU,
-			96,
-			ring_color,
-			1.0,
-			true
-		)
-
-	# Horizontal and vertical grid.
+	# Grid
 	draw_line(
 		Vector2(center.x - radius, center.y),
 		Vector2(center.x + radius, center.y),
-		grid_color,
-		1.0
+		grid_color, 1.0
 	)
 
 	draw_line(
 		Vector2(center.x, center.y - radius),
 		Vector2(center.x, center.y + radius),
-		grid_color,
-		1.0
+		grid_color, 1.0
 	)
 
-	# Diagonal grid.
 	var diagonal: float = radius * 0.7071
 
 	draw_line(
 		center - Vector2(diagonal, diagonal),
 		center + Vector2(diagonal, diagonal),
-		grid_color,
-		1.0
+		grid_color, 1.0
 	)
 
 	draw_line(
 		center + Vector2(-diagonal, diagonal),
 		center + Vector2(diagonal, -diagonal),
-		grid_color,
-		1.0
+		grid_color, 1.0
 	)
 
 	draw_sweep(center, radius)
 	draw_player(center)
-	draw_asteroids(center, radius)
+	draw_contacts(center, radius)
 
 
 func draw_sweep(center: Vector2, radius: float) -> void:
@@ -117,7 +102,7 @@ func draw_sweep(center: Vector2, radius: float) -> void:
 		sin(sweep_angle)
 	) * radius
 
-	draw_line(center, end_point, contact_color, 1.2)
+	draw_line(center, end_point, asteroid_color, 1.2)
 
 
 func draw_player(center: Vector2) -> void:
@@ -131,7 +116,7 @@ func draw_player(center: Vector2) -> void:
 	draw_colored_polygon(points, player_color)
 
 
-func draw_asteroids(center: Vector2, radius: float) -> void:
+func draw_contacts(center: Vector2, radius: float) -> void:
 	if not is_instance_valid(detection_system):
 		return
 
@@ -145,12 +130,12 @@ func draw_asteroids(center: Vector2, radius: float) -> void:
 
 	var ship: Node2D = ship_value as Node2D
 
-	if not is_instance_valid(ship):
-		return
-
 	var contacts: Array[Dictionary] = (
 		detection_system.get_detected_contacts()
 	)
+
+	if radar_range <= 0.0:
+		return
 
 	for contact: Dictionary in contacts:
 		var target_value: Variant = contact.get("target")
@@ -176,16 +161,45 @@ func draw_asteroids(center: Vector2, radius: float) -> void:
 			center + (relative_position / radar_range) * radius
 		)
 
-		# Asteroid marker.
-		draw_circle(marker_position, 3.0, contact_color)
+		var contact_type: String = str(contact.get("type", "asteroid"))
 
-		# Small outer ring.
-		draw_arc(
-			marker_position,
-			5.0,
-			0.0,
-			TAU,
-			20,
-			Color(contact_color, 0.5),
-			1.0
-		)
+		match contact_type:
+			"mothership":
+				draw_mothership_marker(marker_position)
+
+			"interceptor":
+				draw_interceptor_marker(marker_position)
+
+			_:
+				draw_asteroid_marker(marker_position)
+
+
+func draw_asteroid_marker(position: Vector2) -> void:
+	draw_circle(position, 3.0, asteroid_color)
+
+
+func draw_interceptor_marker(position: Vector2) -> void:
+	draw_circle(position, 3.5, enemy_color)
+	draw_arc(
+		position,
+		5.5,
+		0.0,
+		TAU,
+		20,
+		Color(enemy_color, 0.55),
+		1.0
+	)
+
+
+func draw_mothership_marker(position: Vector2) -> void:
+	draw_circle(position, 6.0, enemy_color)
+
+	draw_arc(
+		position,
+		9.0,
+		0.0,
+		TAU,
+		32,
+		enemy_color,
+		1.5
+	)

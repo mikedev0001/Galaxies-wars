@@ -27,9 +27,7 @@ extends CharacterBody2D
 
 @onready var ship_sprite: Sprite2D = $ShipSprite
 @onready var camera: Camera2D = $Camera2D
-
-@onready var engine_left: GPUParticles2D = $EngineLeft
-@onready var engine_right: GPUParticles2D = $EngineRight
+@onready var engine: GPUParticles2D = $Engine
 
 
 func _ready() -> void:
@@ -46,8 +44,7 @@ func _ready() -> void:
 	camera.ignore_rotation = true
 	camera.make_current()
 
-	engine_left.emitting = false
-	engine_right.emitting = false
+	engine.emitting = false
 
 
 func _physics_process(delta: float) -> void:
@@ -126,7 +123,7 @@ func handle_movement(delta: float) -> void:
 		acceleration_rate * delta
 	)
 
-	update_engines(forward_input > 0.0)
+	update_engine(forward_input > 0.0)
 
 
 # -----------------------------
@@ -153,6 +150,5 @@ func update_banking(delta: float) -> void:
 # ENGINE EFFECTS
 # -----------------------------
 
-func update_engines(forward_thrust: bool) -> void:
-	engine_left.emitting = forward_thrust
-	engine_right.emitting = forward_thrust
+func update_engine(forward_thrust: bool) -> void:
+	engine.emitting = forward_thrust

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cfosspt5ttj6r" path="res://Scripts/World/fine_dust_layer.gd" id="4_fi1t1"]
 [ext_resource type="PackedScene" uid="uid://dud0tpk18pail" path="res://Scenes/DeveloperHUD/DeveloperHUD.tscn" id="6_pehve"]
 [ext_resource type="PackedScene" uid="uid://cwdvaivhglqis" path="res://Scenes/World/AsteroidSystem.tscn" id="7_0u5jo"]
+[ext_resource type="PackedScene" uid="uid://03asvfmqkbfn" path="res://Scenes/Enemies/enemy_mothership.tscn" id="8_qubgg"]
 
 [node name="WorldEnvironment2D" type="Node2D" unique_id=767172331]
 
@@ -40,3 +41,7 @@ ship_path = NodePath("../PlayerShip")
 camera_path = NodePath("../PlayerShip")
 
 [node name="AsteroidSystem" parent="." unique_id=1716362570 instance=ExtResource("7_0u5jo")]
+
+[node name="EnemyMothership" parent="." unique_id=1218586395 instance=ExtResource("8_qubgg")]
+position = Vector2(-5888, -2067)
+rotation = 2.1656268
