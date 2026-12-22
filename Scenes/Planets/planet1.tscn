@@ -7,6 +7,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_vycqc"]
 radius = 2500.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lblef"]
+radius = 1500.0
+
 [node name="Planet" type="Node2D" unique_id=1129270450]
 script = ExtResource("1_utbps")
 destination_scene = ExtResource("2_5wvkq")
@@ -18,3 +21,12 @@ texture = ExtResource("2_i572q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EntryZone" unique_id=1156175329]
 shape = SubResource("CircleShape2D_vycqc")
+
+[node name="AutoEntryZone" type="Area2D" parent="." unique_id=1555904960]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AutoEntryZone" unique_id=809386480]
+shape = SubResource("CircleShape2D_lblef")
+debug_color = Color(0.70196074, 0.023105454, 0, 0.41960785)
+
+[node name="DeparturePoint" type="Marker2D" parent="." unique_id=2077324185]
+position = Vector2(0, -900)
