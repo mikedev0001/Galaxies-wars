@@ -35,6 +35,7 @@ script = ExtResource("2_313g3")
 script = ExtResource("4_fi1t1")
 
 [node name="DeveloperHUD" parent="." unique_id=1057918511 instance=ExtResource("6_pehve")]
+ship_path = NodePath("../PlayerShip")
 
 [node name="AsteroidSystem" parent="." unique_id=1716362570 instance=ExtResource("7_0u5jo")]
 ship_path = NodePath("")

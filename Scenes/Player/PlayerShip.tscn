@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cq42i55ihdfg5" path="res://Sprites/Player/New/Ship1/Engine/Engine.png" id="3_xtmjy"]
 [ext_resource type="Texture2D" uid="uid://5ocac5v6cevy" path="res://Sprites/Player/New/Ship1/Engine/machinegun.png" id="4_lblef"]
 [ext_resource type="PackedScene" uid="uid://clnmgu1kb3q00" path="res://Scenes/GUI/exploration_hud.tscn" id="5_407ja"]
-[ext_resource type="Script" uid="uid://crl403d1ucgts" path="res://Scenes/Player/machine_gun.gd" id="5_e0h6m"]
+[ext_resource type="Script" uid="uid://crl403d1ucgts" path="res://Scripts/Player/machine_gun.gd" id="5_e0h6m"]
+[ext_resource type="Script" uid="uid://bys0inom6g7d6" path="res://Scripts/gui/ammunition_hud.gd" id="7_xtmjy"]
+[ext_resource type="Script" uid="uid://dwhgashtwvj61" path="res://Scripts/gui/inventory_display.gd" id="8_lblef"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4el7b"]
 blend_mode = 1
@@ -88,6 +90,44 @@ local_coords = true
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_3ppft")
 
+[node name="EngineLeft" type="Node2D" parent="EngineMounts" unique_id=423840244]
+position = Vector2(-64.03, 0)
+
+[node name="EngineSprite" type="Sprite2D" parent="EngineMounts/EngineLeft" unique_id=1386955328]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_xtmjy")
+
+[node name="EngineParticles" type="GPUParticles2D" parent="EngineMounts/EngineLeft" unique_id=1509311495]
+material = SubResource("CanvasItemMaterial_4el7b")
+position = Vector2(0, 55.03)
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_oo4y1")
+lifetime = 0.25
+randomness = 0.15
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_3ppft")
+
+[node name="EngineRight" type="Node2D" parent="EngineMounts" unique_id=69959008]
+position = Vector2(64.03, 0)
+
+[node name="EngineSprite" type="Sprite2D" parent="EngineMounts/EngineRight" unique_id=1967391126]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_xtmjy")
+
+[node name="EngineParticles" type="GPUParticles2D" parent="EngineMounts/EngineRight" unique_id=92400768]
+material = SubResource("CanvasItemMaterial_4el7b")
+position = Vector2(0, 55.03)
+emitting = false
+amount = 30
+texture = SubResource("GradientTexture2D_oo4y1")
+lifetime = 0.25
+randomness = 0.15
+local_coords = true
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_3ppft")
+
 [node name="WeaponMount" type="Node2D" parent="." unique_id=1440843110]
 position = Vector2(0, -181.545)
 
@@ -125,8 +165,30 @@ position = Vector2(59, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1506537455]
 shape = SubResource("ConvexPolygonShape2D_ekhxt")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=933306371]
 zoom = Vector2(0.8, 0.8)
 
 [node name="ExplorationHUD" parent="." unique_id=475625092 instance=ExtResource("5_407ja")]
+offset = Vector2(-650, 120)
+scale = Vector2(0.8, 0.8)
+transform = Transform2D(0.8, 0, 0, 0.8, -650, 120)
+
+[node name="AmmunitionHUD" type="CanvasLayer" parent="." unique_id=1612635000]
+
+[node name="AmmoDisplay" type="Control" parent="AmmunitionHUD" unique_id=323789852]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_xtmjy")
+
+[node name="InventoryHUD" type="CanvasLayer" parent="." unique_id=779361557]
+
+[node name="InventoryDisplay" type="Control" parent="InventoryHUD" unique_id=1071280520]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_lblef")
