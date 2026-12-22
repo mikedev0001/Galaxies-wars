@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://87kns86xail8"]
 
 [ext_resource type="Script" uid="uid://de55vwge73d00" path="res://Scripts/Player/player_ship.gd" id="1_m36ir"]
-[ext_resource type="Texture2D" uid="uid://bbo4ovmgcawwq" path="res://Sprites/Player/Ship1.png" id="2_5m38m"]
+[ext_resource type="Texture2D" uid="uid://bbo4ovmgcawwq" path="res://Sprites/Player/Old/Ship1.png" id="2_5m38m"]
 [ext_resource type="PackedScene" uid="uid://clnmgu1kb3q00" path="res://Scenes/GUI/exploration_hud.tscn" id="3_5m38m"]
 [ext_resource type="Script" uid="uid://w0abtcuo4t18" path="res://Scripts/Player/machine_gun.gd" id="4_rnbsd"]
 [ext_resource type="PackedScene" uid="uid://otuxi6riqxtu" path="res://Scenes/Player/bullet.tscn" id="5_pxp2s"]

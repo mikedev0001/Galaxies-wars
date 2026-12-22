@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b5bwhi6xkjr6j"]
+
+[ext_resource type="Script" uid="uid://d4j0id445ut8v" path="res://Scripts/Planets/planet1.gd" id="1_utbps"]
+[ext_resource type="PackedScene" uid="uid://djgekishlbxr6" path="res://Scenes/Planets/planetary_system.tscn" id="2_5wvkq"]
+[ext_resource type="Texture2D" uid="uid://byx1dua2wf26c" path="res://Sprites/Planets/Pleto/Pleto.png" id="2_i572q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vycqc"]
+radius = 2500.0
+
+[node name="Planet" type="Node2D" unique_id=1129270450]
+script = ExtResource("1_utbps")
+destination_scene = ExtResource("2_5wvkq")
+
+[node name="PlanetSprite" type="Sprite2D" parent="." unique_id=1971717]
+texture = ExtResource("2_i572q")
+
+[node name="EntryZone" type="Area2D" parent="." unique_id=1130443321]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntryZone" unique_id=1156175329]
+shape = SubResource("CircleShape2D_vycqc")

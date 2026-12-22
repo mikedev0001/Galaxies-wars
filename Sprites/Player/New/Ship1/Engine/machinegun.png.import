@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbo4ovmgcawwq"
-path="res://.godot/imported/Ship1.png-3a604fb6099978c63018c92a0f0e9d72.ctex"
+uid="uid://5ocac5v6cevy"
+path="res://.godot/imported/machinegun.png-8d8416932b73548e7a604696a14bfee7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Player/Ship1.png"
-dest_files=["res://.godot/imported/Ship1.png-3a604fb6099978c63018c92a0f0e9d72.ctex"]
+source_file="res://Sprites/Player/New/Ship1/Engine/machinegun.png"
+dest_files=["res://.godot/imported/machinegun.png-8d8416932b73548e7a604696a14bfee7.ctex"]
 
 [params]
 

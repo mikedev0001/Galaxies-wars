@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://djgekishlbxr6"]
+
+[ext_resource type="Texture2D" uid="uid://r6ksgb50rtsk" path="res://Sprites/Planets/Pleto/PletoBG.png" id="1_5a3ft"]
+[ext_resource type="Script" uid="uid://dkbxh614fusxe" path="res://Scripts/Planets/planetary_system.gd" id="1_apdu6"]
+[ext_resource type="Texture2D" uid="uid://dnso45odq4ueu" path="res://Sprites/Planets/Pleto/H.png" id="2_uf1om"]
+[ext_resource type="Script" uid="uid://dsuhko8dswrmw" path="res://Scripts/Planets/planetary_hud.gd" id="5_t7yva"]
+
+[node name="PlanetarySystem" type="Node2D" unique_id=14578489]
+script = ExtResource("1_apdu6")
+
+[node name="PlanetBackground" type="Sprite2D" parent="." unique_id=1163602321]
+texture = ExtResource("1_5a3ft")
+
+[node name="LandingPad" type="Node2D" parent="." unique_id=942802012]
+
+[node name="H" type="Sprite2D" parent="LandingPad" unique_id=318706974]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_uf1om")
+
+[node name="PlanetaryCamera" type="Camera2D" parent="." unique_id=28705900]
+zoom = Vector2(0.7, 0.7)
+
+[node name="PlanetaryHUD" type="CanvasLayer" parent="." unique_id=1050707978]
+script = ExtResource("5_t7yva")
+
+[node name="MainPanel" type="PanelContainer" parent="PlanetaryHUD" unique_id=679434102]
+offset_right = 40.0
+offset_bottom = 40.0

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://wgup1nyfqf61" path="res://Scripts/gui/passive_scanner.gd" id="3_40svk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u5jo"]
-bg_color = Color(0.03137255, 0.05882353, 0.09803922, 1)
+bg_color = Color(0.03137255, 0.05882353, 0.09803922, 0)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -46,18 +46,21 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ScannerTitle" type="Label" parent="MainPanel/Margin/Content/Header" unique_id=375239522]
+visible = false
 layout_mode = 2
 text = "EXPLORATION SCANNER"
 
 [node name="ScannerStatus" type="Label" parent="MainPanel/Margin/Content/Header" unique_id=169248669]
+visible = false
 layout_mode = 2
 text = "// ACTIVE"
 
 [node name="Separator" type="HSeparator" parent="MainPanel/Margin/Content" unique_id=1646244862]
+visible = false
 layout_mode = 2
 
 [node name="RadarContainer" type="Control" parent="MainPanel/Margin/Content" unique_id=722513584]
-custom_minimum_size = Vector2(340, 210)
+custom_minimum_size = Vector2(280, 150)
 layout_mode = 2
 
 [node name="Radar" type="Control" parent="MainPanel/Margin/Content/RadarContainer" unique_id=1706865469]
@@ -71,6 +74,7 @@ mouse_filter = 2
 script = ExtResource("2_8i0fe")
 
 [node name="ContactTitle" type="Label" parent="MainPanel/Margin/Content" unique_id=104132564]
+visible = false
 layout_mode = 2
 text = "DETECTED CONTACTS"
 
@@ -78,6 +82,7 @@ text = "DETECTED CONTACTS"
 layout_mode = 2
 
 [node name="Footer" type="Label" parent="MainPanel/Margin/Content" unique_id=1851912139]
+visible = false
 layout_mode = 2
 text = "PASSIVE SENSOR ARRAY // ONLINE"
 

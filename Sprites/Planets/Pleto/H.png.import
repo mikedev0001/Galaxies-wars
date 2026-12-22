@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcbbx7rlu1dvh"
-path="res://.godot/imported/Bullet.png-e75a8faf122a06181e1a78a6c8b725dc.ctex"
+uid="uid://dnso45odq4ueu"
+path="res://.godot/imported/H.png-8cc9ac0634038b13786714a69352e2c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Player/Bullet.png"
-dest_files=["res://.godot/imported/Bullet.png-e75a8faf122a06181e1a78a6c8b725dc.ctex"]
+source_file="res://Sprites/Planets/Pleto/H.png"
+dest_files=["res://.godot/imported/H.png-8cc9ac0634038b13786714a69352e2c1.ctex"]
 
 [params]
 

@@ -56,11 +56,13 @@ var warning_shown: bool = false
 # ==========================================
 
 func _ready() -> void:
+	print("ASTEROID SYSTEM: Initializing...")
 
 	load_asteroid_textures()
 	resolve_ship()
 
 	if is_instance_valid(ship):
+		print("ASTEROID SYSTEM: Initial player position: ", ship.global_position)
 		update_chunks()
 
 
@@ -115,14 +117,44 @@ func load_asteroid_textures() -> void:
 
 func resolve_ship() -> void:
 
+	# First, search using the player group.
+
+	var players: Array[Node] = get_tree().get_nodes_in_group("player")
+
+	for player: Node in players:
+
+		if player is Node2D and player.is_inside_tree():
+
+			ship = player as Node2D
+			warning_shown = false
+
+			print(
+				"ASTEROID SYSTEM: Player found: ",
+				ship.get_path()
+			)
+
+			return
+
+	# Fallback to the exported NodePath.
+
 	var node: Node = get_node_or_null(ship_path)
 
 	if node is Node2D:
+
 		ship = node as Node2D
 		warning_shown = false
 
-	elif not warning_shown:
-		push_warning("Asteroid System: PlayerShip not found.")
+		print(
+			"ASTEROID SYSTEM: Player found through NodePath: ",
+			ship.get_path()
+		)
+
+		return
+
+	ship = null
+
+	if not warning_shown:
+		push_warning("ASTEROID SYSTEM: Cannot find PlayerShip.")
 		warning_shown = true
 
 
@@ -133,6 +165,9 @@ func resolve_ship() -> void:
 func update_chunks() -> void:
 
 	if asteroid_textures.is_empty():
+		return
+
+	if not is_instance_valid(ship):
 		return
 
 	var player_chunk: Vector2i = Vector2i(
@@ -205,6 +240,8 @@ func generate_chunk(chunk_position: Vector2i) -> void:
 		max_asteroids_per_chunk
 	)
 
+	var created_count: int = 0
+
 	for i: int in range(asteroid_count):
 
 		var world_position: Vector2 = Vector2(
@@ -221,6 +258,14 @@ func generate_chunk(chunk_position: Vector2i) -> void:
 			continue
 
 		create_asteroid(chunk, world_position, rng)
+		created_count += 1
+
+	print(
+		"GENERATED CHUNK: ",
+		chunk.name,
+		" | Asteroids: ",
+		created_count
+	)
 
 
 # ==========================================

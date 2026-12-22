@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dj7vlwcn5bycf"]
 
-[ext_resource type="PackedScene" uid="uid://87kns86xail8" path="res://Scenes/Player/player_ship.tscn" id="1_8tqil"]
 [ext_resource type="Script" uid="uid://d3usp7mw361nt" path="res://Scripts/World/nebula_layer.gd" id="1_313g3"]
 [ext_resource type="Script" uid="uid://bwb2bly7t0uin" path="res://Scripts/World/star_layer.gd" id="2_22wou"]
 [ext_resource type="Script" uid="uid://c50jcs57ehu2l" path="res://Scripts/World/dust_layer.gd" id="2_313g3"]
@@ -8,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dud0tpk18pail" path="res://Scenes/DeveloperHUD/DeveloperHUD.tscn" id="6_pehve"]
 [ext_resource type="PackedScene" uid="uid://cwdvaivhglqis" path="res://Scenes/World/AsteroidSystem.tscn" id="7_0u5jo"]
 [ext_resource type="PackedScene" uid="uid://03asvfmqkbfn" path="res://Scenes/Enemies/enemy_mothership.tscn" id="8_qubgg"]
+[ext_resource type="PackedScene" uid="uid://b5bwhi6xkjr6j" path="res://Scenes/Planets/planet1.tscn" id="9_ekhxt"]
+[ext_resource type="PackedScene" uid="uid://ddb2vidl22uyq" path="res://Scenes/Player/PlayerShip.tscn" id="9_mgbk1"]
 
 [node name="WorldEnvironment2D" type="Node2D" unique_id=767172331]
 
@@ -33,15 +34,16 @@ script = ExtResource("2_313g3")
 [node name="FineDustLayer" type="Node2D" parent="." unique_id=328157426]
 script = ExtResource("4_fi1t1")
 
-[node name="PlayerShip" parent="." unique_id=996044102 instance=ExtResource("1_8tqil")]
-position = Vector2(315, 161)
-
 [node name="DeveloperHUD" parent="." unique_id=1057918511 instance=ExtResource("6_pehve")]
-ship_path = NodePath("../PlayerShip")
-camera_path = NodePath("../PlayerShip")
 
 [node name="AsteroidSystem" parent="." unique_id=1716362570 instance=ExtResource("7_0u5jo")]
+ship_path = NodePath("")
 
 [node name="EnemyMothership" parent="." unique_id=1218586395 instance=ExtResource("8_qubgg")]
 position = Vector2(-5888, -2067)
 rotation = 2.1656268
+
+[node name="PlayerShip" parent="." unique_id=1281331795 instance=ExtResource("9_mgbk1")]
+
+[node name="Planet" parent="." unique_id=1129270450 instance=ExtResource("9_ekhxt")]
+position = Vector2(6448, -3300)
