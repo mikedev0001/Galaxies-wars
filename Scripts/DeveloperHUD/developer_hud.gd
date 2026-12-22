@@ -1,6 +1,7 @@
+
 extends CanvasLayer
 
-# Standalone developer telemetry for Galactic Frontier.
+# GALACTIC FRONTIER - DEVELOPER TELEMETRY
 
 @export var ship_path: NodePath = NodePath()
 @export var camera_path: NodePath = NodePath()
@@ -13,19 +14,28 @@ extends CanvasLayer
 
 var update_accumulator: float = 0.0
 var maximum_recorded_speed: float = 0.0
+
 var ship_node: CharacterBody2D = null
 var camera_node: Camera2D = null
+
 var ship_reference_resolved: bool = false
 var camera_reference_resolved: bool = false
 
 
 func _ready() -> void:
-	update_interval = max(update_interval, 0.01)
+	update_interval = maxf(update_interval, 0.01)
+
+	# Hidden when the game starts.
+	visible = false
+
 	_resolve_references()
 	_update_telemetry()
 
 
 func _process(delta: float) -> void:
+	if not visible:
+		return
+
 	update_accumulator += delta
 
 	if update_accumulator < update_interval:
@@ -39,27 +49,45 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey:
 		return
 
-	var key_event := event as InputEventKey
-	if key_event.pressed and not key_event.echo and key_event.physical_keycode == KEY_F3:
-		visible = not visible
-		get_viewport().set_input_as_handled()
+	var key_event: InputEventKey = event as InputEventKey
+
+	if key_event.pressed and not key_event.echo:
+		if key_event.physical_keycode == KEY_F3:
+			visible = not visible
+			get_viewport().set_input_as_handled()
+
+			if visible:
+				_update_telemetry()
 
 
 func _resolve_references() -> void:
 	if not ship_reference_resolved:
 		ship_node = null
+
 		if not ship_path.is_empty():
 			var resolved_ship: Node = get_node_or_null(ship_path)
+
 			if resolved_ship is CharacterBody2D:
 				ship_node = resolved_ship as CharacterBody2D
+
 		ship_reference_resolved = true
 
 	if not camera_reference_resolved:
 		camera_node = null
+
 		if not camera_path.is_empty():
 			var resolved_camera: Node = get_node_or_null(camera_path)
+
 			if resolved_camera is Camera2D:
 				camera_node = resolved_camera as Camera2D
+
+		# Fallback to the player's camera.
+		if camera_node == null:
+			var player: Node = get_tree().get_first_node_in_group("player")
+
+			if player != null:
+				camera_node = player.get_node_or_null("Camera2D") as Camera2D
+
 		camera_reference_resolved = true
 
 
@@ -96,7 +124,9 @@ func _update_ship() -> void:
 
 	var ship_velocity: Vector2 = ship_node.velocity
 	var current_speed: float = ship_velocity.length()
-	maximum_recorded_speed = max(maximum_recorded_speed, current_speed)
+
+	maximum_recorded_speed = maxf(maximum_recorded_speed, current_speed)
+
 	var ship_position: Vector2 = ship_node.global_position
 
 	ship_info.text = (
@@ -112,7 +142,7 @@ func _update_ship() -> void:
 		ship_velocity.x,
 		ship_velocity.y,
 		ship_position.x,
-		ship_position.y,
+		ship_position.y
 	]
 
 
@@ -132,5 +162,5 @@ func _update_world() -> void:
 		camera_zoom.x,
 		camera_zoom.y,
 		camera_position.x,
-		camera_position.y,
+		camera_position.y
 	]

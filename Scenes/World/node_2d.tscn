@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://cfosspt5ttj6r" path="res://Scripts/World/fine_dust_layer.gd" id="4_fi1t1"]
 [ext_resource type="PackedScene" uid="uid://dud0tpk18pail" path="res://Scenes/DeveloperHUD/DeveloperHUD.tscn" id="6_pehve"]
 [ext_resource type="PackedScene" uid="uid://cwdvaivhglqis" path="res://Scenes/World/AsteroidSystem.tscn" id="7_0u5jo"]
-[ext_resource type="PackedScene" uid="uid://03asvfmqkbfn" path="res://Scenes/Enemies/enemy_mothership.tscn" id="8_qubgg"]
 [ext_resource type="PackedScene" uid="uid://b5bwhi6xkjr6j" path="res://Scenes/Planets/planet1.tscn" id="9_ekhxt"]
 [ext_resource type="PackedScene" uid="uid://ddb2vidl22uyq" path="res://Scenes/Player/PlayerShip.tscn" id="9_mgbk1"]
 
@@ -39,10 +38,8 @@ ship_path = NodePath("../PlayerShip")
 
 [node name="AsteroidSystem" parent="." unique_id=1716362570 instance=ExtResource("7_0u5jo")]
 ship_path = NodePath("")
-
-[node name="EnemyMothership" parent="." unique_id=1218586395 instance=ExtResource("8_qubgg")]
-position = Vector2(-5888, -2067)
-rotation = 2.1656268
+min_asteroids_per_chunk = 2
+max_asteroids_per_chunk = 6
 
 [node name="PlayerShip" parent="." unique_id=1281331795 instance=ExtResource("9_mgbk1")]
 

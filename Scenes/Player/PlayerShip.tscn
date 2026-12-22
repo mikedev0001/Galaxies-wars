@@ -168,7 +168,7 @@ shape = SubResource("ConvexPolygonShape2D_ekhxt")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=933306371]
-zoom = Vector2(0.8, 0.8)
+zoom = Vector2(0.7, 0.7)
 
 [node name="ExplorationHUD" parent="." unique_id=475625092 instance=ExtResource("5_407ja")]
 offset = Vector2(-650, 120)
