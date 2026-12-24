@@ -3,12 +3,25 @@ extends Control
 
 # GALACTIC FRONTIER - TACTICAL AMMUNITION DISPLAY
 
+enum WeaponType {
+	MACHINE_GUN,
+	ROCKET
+}
+
+var active_weapon: int = WeaponType.MACHINE_GUN
+
 var current_ammo: int = 0
 var maximum_ammo: int = 500
 
+var weapon_name: String = "MG-01"
+var weapon_label: String = "MACHINE GUN"
+
 var hud_font: Font = ThemeDB.fallback_font
 
+var player_ship: Node = null
+
 const CYAN: Color = Color("#54D9EC")
+const AMBER: Color = Color("#FFB347")
 const WHITE: Color = Color("#E7F8FC")
 const MUTED: Color = Color("#8299A5")
 const PANEL: Color = Color("#09131B")
@@ -17,6 +30,7 @@ const EMPTY_BAR: Color = Color("#263B47")
 
 
 func _ready() -> void:
+
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -26,22 +40,119 @@ func _ready() -> void:
 	offset_right = -20.0
 	offset_bottom = -20.0
 
-	Economy.ammunition_changed.connect(update_ammunition)
+	# Connect ammunition signals.
+	if not Economy.ammunition_changed.is_connected(update_machine_gun_ammunition):
+		Economy.ammunition_changed.connect(update_machine_gun_ammunition)
 
-	current_ammo = Economy.ammunition
-	maximum_ammo = Economy.maximum_ammunition
+	if not Economy.rockets_changed.is_connected(update_rocket_ammunition):
+		Economy.rockets_changed.connect(update_rocket_ammunition)
 
-	queue_redraw()
+	# IMPORTANT:
+	# Wait until PlayerShip finishes its _ready().
+	await get_tree().process_frame
+
+	if not is_inside_tree():
+		return
+
+	# Find PlayerShip after it has joined the player group.
+	player_ship = get_tree().get_first_node_in_group("player")
+
+	if player_ship == null:
+		push_error("AMMUNITION HUD: PlayerShip not found in player group.")
+		return
+
+	# Connect weapon switching.
+	if player_ship.has_signal("weapon_changed"):
+
+		if not player_ship.weapon_changed.is_connected(change_weapon):
+			player_ship.weapon_changed.connect(change_weapon)
+
+	# Read currently selected weapon.
+	active_weapon = int(player_ship.get("active_weapon"))
+
+	refresh_ammunition()
 
 
-func update_ammunition(amount: int) -> void:
+# =========================================================
+# WEAPON SWITCHING
+# =========================================================
+
+func change_weapon(weapon_type: int) -> void:
+
+	active_weapon = weapon_type
+
+	refresh_ammunition()
+
+	print("AMMUNITION HUD: ", weapon_name)
+
+
+# =========================================================
+# MACHINE GUN AMMUNITION
+# =========================================================
+
+func update_machine_gun_ammunition(amount: int) -> void:
+
+	if active_weapon != WeaponType.MACHINE_GUN:
+		return
+
 	current_ammo = amount
 	maximum_ammo = Economy.maximum_ammunition
+
 	queue_redraw()
 
 
+# =========================================================
+# ROCKET AMMUNITION
+# =========================================================
+
+func update_rocket_ammunition(amount: int) -> void:
+
+	if active_weapon != WeaponType.ROCKET:
+		return
+
+	current_ammo = amount
+	maximum_ammo = Economy.maximum_rockets
+
+	queue_redraw()
+
+
+# =========================================================
+# REFRESH AMMUNITION
+# =========================================================
+
+func refresh_ammunition() -> void:
+
+	if active_weapon == WeaponType.ROCKET:
+
+		weapon_name = "RKT-01"
+		weapon_label = "ROCKET LAUNCHER"
+
+		current_ammo = Economy.rockets
+		maximum_ammo = Economy.maximum_rockets
+
+	else:
+
+		weapon_name = "MG-01"
+		weapon_label = "MACHINE GUN"
+
+		current_ammo = Economy.ammunition
+		maximum_ammo = Economy.maximum_ammunition
+
+	queue_redraw()
+
+
+# =========================================================
+# DRAW HUD
+# =========================================================
+
 func _draw() -> void:
+
 	var panel_size: Vector2 = size
+
+	var accent_color: Color = CYAN
+
+	if active_weapon == WeaponType.ROCKET:
+		accent_color = AMBER
 
 	var ratio: float = clampf(
 		float(current_ammo) / maxf(float(maximum_ammo), 1.0),
@@ -49,17 +160,19 @@ func _draw() -> void:
 		1.0
 	)
 
-	var status_color: Color = CYAN
+	var status_color: Color = accent_color
 	var status_text: String = "ONLINE"
 	var supply_text: String = "SUPPLY " + str(roundi(ratio * 100.0)) + "%"
 
 	if current_ammo <= 0:
+
 		status_color = Color("#FF4545")
 		status_text = "EMPTY"
 		supply_text = "NO AMMUNITION"
 
 	elif ratio <= 0.2:
-		status_color = Color("#FFB347")
+
+		status_color = AMBER
 		status_text = "LOW SUPPLY"
 
 	# Background
@@ -76,10 +189,10 @@ func _draw() -> void:
 		1.0
 	)
 
-	# Cyan top accent
+	# Top accent
 	draw_rect(
 		Rect2(0.0, 0.0, 65.0, 2.0),
-		CYAN
+		accent_color
 	)
 
 	# Header
@@ -95,12 +208,12 @@ func _draw() -> void:
 
 	draw_string(
 		hud_font,
-		Vector2(panel_size.x - 55.0, 23.0),
-		"MG-01",
+		Vector2(panel_size.x - 75.0, 23.0),
+		weapon_name,
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
 		12,
-		CYAN
+		accent_color
 	)
 
 	# Divider
@@ -115,7 +228,7 @@ func _draw() -> void:
 	draw_string(
 		hud_font,
 		Vector2(13.0, 55.0),
-		"AMMUNITION",
+		weapon_label + " / AMMO",
 		HORIZONTAL_ALIGNMENT_LEFT,
 		-1,
 		10,
@@ -181,6 +294,7 @@ func _draw() -> void:
 	)
 
 	for i in range(segments):
+
 		var segment_x: float = bar_x + (
 			float(i) * (segment_width + segment_gap)
 		)

@@ -3,40 +3,64 @@ extends Node2D
 
 # GALACTIC FRONTIER - PROCEDURAL ASTEROID SYSTEM
 # Random generation, circular collisions and radar detection.
+# + PHYSICAL ASTEROIDS
+# + SHIP COLLISION RESPONSE
 
 
 @export_group("References")
+
 @export var ship_path: NodePath = NodePath("../PlayerShip")
 
 
 @export_group("Asteroid Assets")
+
 @export_dir var asteroid_folder: String = "res://Astroids"
 
 
 @export_group("World Generation")
+
 @export var world_seed: int = 20261221
 @export var chunk_size: float = 3000.0
-@export_range(1, 5) var render_distance_chunks: int = 2
+
+@export_range(1, 5)
+var render_distance_chunks: int = 2
 
 
 @export_group("Asteroid Density")
-@export_range(1, 40) var min_asteroids_per_chunk: int = 2
-@export_range(1, 40) var max_asteroids_per_chunk: int = 10
+
+@export_range(1, 40)
+var min_asteroids_per_chunk: int = 2
+
+@export_range(1, 40)
+var max_asteroids_per_chunk: int = 10
 
 
 @export_group("Asteroid Appearance")
+
 @export var min_scale: float = 0.2
 @export var max_scale: float = 0.8
 @export var random_flip: bool = true
 
 
 @export_group("Collision")
+
 @export var collision_radius_multiplier: float = 0.40
-@export_flags_2d_physics var asteroid_collision_layer: int = 1
-@export_flags_2d_physics var asteroid_collision_mask: int = 1
+
+@export_flags_2d_physics
+var asteroid_collision_layer: int = 1
+
+@export_flags_2d_physics
+var asteroid_collision_mask: int = 1
+
+@export var minimum_asteroid_mass: float = 10.0
+@export var maximum_asteroid_mass: float = 18.0
+
+@export var asteroid_linear_damping: float = 1.8
+@export var asteroid_angular_damping: float = 3.0
 
 
 @export_group("Performance")
+
 @export var update_interval: float = 0.5
 @export var safe_spawn_radius: float = 350.0
 
@@ -56,19 +80,26 @@ var warning_shown: bool = false
 # ==========================================
 
 func _ready() -> void:
+
 	print("ASTEROID SYSTEM: Initializing...")
 
 	load_asteroid_textures()
 	resolve_ship()
 
 	if is_instance_valid(ship):
-		print("ASTEROID SYSTEM: Initial player position: ", ship.global_position)
+
+		print(
+			"ASTEROID SYSTEM: Initial player position: ",
+			ship.global_position
+		)
+
 		update_chunks()
 
 
 func _process(delta: float) -> void:
 
 	if not is_instance_valid(ship):
+
 		resolve_ship()
 
 		if not is_instance_valid(ship):
@@ -77,7 +108,9 @@ func _process(delta: float) -> void:
 	update_timer += delta
 
 	if update_timer >= update_interval:
+
 		update_timer = 0.0
+
 		update_chunks()
 
 
@@ -97,7 +130,11 @@ func load_asteroid_textures() -> void:
 		]
 
 		if not ResourceLoader.exists(path):
-			push_warning("Missing asteroid texture: " + path)
+
+			push_warning(
+				"Missing asteroid texture: " + path
+			)
+
 			continue
 
 		var texture: Texture2D = load(path) as Texture2D
@@ -117,8 +154,6 @@ func load_asteroid_textures() -> void:
 
 func resolve_ship() -> void:
 
-	# First, search using the player group.
-
 	var players: Array[Node] = get_tree().get_nodes_in_group("player")
 
 	for player: Node in players:
@@ -126,6 +161,7 @@ func resolve_ship() -> void:
 		if player is Node2D and player.is_inside_tree():
 
 			ship = player as Node2D
+
 			warning_shown = false
 
 			print(
@@ -135,13 +171,12 @@ func resolve_ship() -> void:
 
 			return
 
-	# Fallback to the exported NodePath.
-
 	var node: Node = get_node_or_null(ship_path)
 
 	if node is Node2D:
 
 		ship = node as Node2D
+
 		warning_shown = false
 
 		print(
@@ -154,7 +189,11 @@ func resolve_ship() -> void:
 	ship = null
 
 	if not warning_shown:
-		push_warning("ASTEROID SYSTEM: Cannot find PlayerShip.")
+
+		push_warning(
+			"ASTEROID SYSTEM: Cannot find PlayerShip."
+		)
+
 		warning_shown = true
 
 
@@ -252,12 +291,15 @@ func generate_chunk(chunk_position: Vector2i) -> void:
 				+ rng.randf_range(0.0, chunk_size)
 		)
 
-		# Keep the player's initial surroundings clear.
-
 		if world_position.distance_to(ship.global_position) < safe_spawn_radius:
 			continue
 
-		create_asteroid(chunk, world_position, rng)
+		create_asteroid(
+			chunk,
+			world_position,
+			rng
+		)
+
 		created_count += 1
 
 	print(
@@ -297,9 +339,11 @@ func create_asteroid(
 		max_scale
 	)
 
-	# Create physical body.
+	# --------------------------------------------------
+	# CREATE PHYSICAL ASTEROID
+	# --------------------------------------------------
 
-	var asteroid_body: StaticBody2D = StaticBody2D.new()
+	var asteroid_body: RigidBody2D = RigidBody2D.new()
 
 	asteroid_body.name = "Asteroid"
 
@@ -308,13 +352,43 @@ func create_asteroid(
 	asteroid_body.collision_layer = asteroid_collision_layer
 	asteroid_body.collision_mask = asteroid_collision_mask
 
-	# Passive scanner detection.
+	# No gravity in space.
+	asteroid_body.gravity_scale = 0.0
 
+	# Individual asteroid mass.
+	asteroid_body.mass = rng.randf_range(
+		minimum_asteroid_mass,
+		maximum_asteroid_mass
+	)
+
+	# Movement damping.
+	asteroid_body.linear_damp = asteroid_linear_damping
+	asteroid_body.angular_damp = asteroid_angular_damping
+
+	# Allow asteroids to rotate when hit.
+	asteroid_body.lock_rotation = false
+
+	# Save performance by sleeping until collision.
+	asteroid_body.can_sleep = true
+	asteroid_body.sleeping = true
+
+	# Collision material.
+	var physics_material: PhysicsMaterial = PhysicsMaterial.new()
+
+	physics_material.friction = 0.8
+	physics_material.bounce = 0.0
+
+	asteroid_body.physics_material_override = physics_material
+
+	# Groups.
 	asteroid_body.add_to_group("exploration_objects")
+	asteroid_body.add_to_group("asteroids")
 
 	parent.add_child(asteroid_body)
 
-	# Create visual sprite.
+	# --------------------------------------------------
+	# VISUAL SPRITE
+	# --------------------------------------------------
 
 	var sprite: Sprite2D = Sprite2D.new()
 
@@ -327,12 +401,15 @@ func create_asteroid(
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	if random_flip:
+
 		sprite.flip_h = rng.randf() < 0.5
 		sprite.flip_v = rng.randf() < 0.5
 
 	asteroid_body.add_child(sprite)
 
-	# Create circular collision.
+	# --------------------------------------------------
+	# CIRCULAR COLLISION
+	# --------------------------------------------------
 
 	var collision: CollisionShape2D = CollisionShape2D.new()
 
@@ -358,6 +435,7 @@ func create_asteroid(
 # ==========================================
 
 func get_active_chunk_count() -> int:
+
 	return active_chunks.size()
 
 

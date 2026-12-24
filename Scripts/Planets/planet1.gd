@@ -1,11 +1,15 @@
 
 extends Node2D
 
-# GALACTIC FRONTIER - ADVANCED PLANET ENTRY
+# GALACTIC FRONTIER - ADVANCED PLANET ENTRY & EXPLORATION
 
 @export_group("Planet Identity")
+@export var planet_id: String = "planet_01"
 @export var planet_name: String = "Unknown Planet"
 @export var planet_class: String = "Terrestrial"
+
+@export_group("Fixed Galaxy Location")
+@export var galaxy_position: Vector2 = Vector2.ZERO
 
 @export_group("Arrival")
 @export var entry_radius: float = 2500.0
@@ -55,6 +59,7 @@ func _ready() -> void:
 	create_entry_ui()
 
 	print("PLANET INITIALIZED: ", planet_name)
+	print("FIXED GALAXY POSITION: ", galaxy_position)
 
 
 func _physics_process(_delta: float) -> void:
@@ -150,6 +155,15 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	nearby_player = body as CharacterBody2D
+
+	# Register the planet the first time it is encountered.
+	ExplorationDatabase.discover_planet(
+		planet_id,
+		planet_name,
+		planet_class,
+		galaxy_position
+	)
+
 	prompt_panel.visible = not reentry_locked
 
 	print("PLANET APPROACH DETECTED: ", planet_name)
@@ -234,13 +248,10 @@ func enter_planet() -> void:
 	var old_player_process_mode: Node.ProcessMode = player.process_mode
 
 	var player_camera: Camera2D = player.get_node_or_null(
-        "Camera2D"
+		"Camera2D"
 	) as Camera2D
 
-	# SAVE ORIGINAL SPACE TRANSFORM.
 	var old_player_transform: Transform2D = player.global_transform
-
-	# SAVE DEPARTURE POINT TRANSFORM.
 	var saved_departure_transform: Transform2D = departure_point.global_transform
 
 	var overlay: ColorRect = create_fade_overlay()
@@ -272,7 +283,6 @@ func enter_planet() -> void:
 		entering_planet = false
 		return
 
-	# TRANSFER PLAYER SHIP.
 	player.reparent(landing_pad, false)
 	player.position = Vector2.ZERO
 	player.rotation = 0.0
@@ -288,7 +298,6 @@ func enter_planet() -> void:
 
 	get_tree().current_scene = destination
 
-	# PASS ALL 10 ARGUMENTS.
 	destination.call(
 		"begin_planet_visit",
 		player,

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d11ksktehbi5b"]
+
+[ext_resource type="Script" uid="uid://bvdf5q3ecl14i" path="res://Scripts/gui/galaxy_kharita.gd" id="1_1sk2a"]
+[ext_resource type="Script" uid="uid://b7tmtyuo6erqh" path="res://Scripts/gui/galaxy_map1.gd" id="1_4h8cb"]
+
+[node name="GalaxyMap" type="CanvasLayer" unique_id=610123436]
+script = ExtResource("1_1sk2a")
+
+[node name="MapDisplay" type="Control" parent="." unique_id=905110832]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4h8cb")

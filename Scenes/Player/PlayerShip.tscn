@@ -3,11 +3,15 @@
 [ext_resource type="Script" uid="uid://bfvvvgs8a6nm2" path="res://Scripts/Player/player_ship1.gd" id="1_ewd6s"]
 [ext_resource type="Texture2D" uid="uid://c3hpifqrbxbw5" path="res://Sprites/Player/New/Ship1/Body/Body.png" id="2_e0h6m"]
 [ext_resource type="Texture2D" uid="uid://cq42i55ihdfg5" path="res://Sprites/Player/New/Ship1/Engine/Engine.png" id="3_xtmjy"]
-[ext_resource type="Texture2D" uid="uid://5ocac5v6cevy" path="res://Sprites/Player/New/Ship1/Engine/machinegun.png" id="4_lblef"]
+[ext_resource type="Texture2D" uid="uid://5ocac5v6cevy" path="res://Sprites/Player/New/Ship1/Weapons/machinegun.png" id="4_lblef"]
 [ext_resource type="PackedScene" uid="uid://clnmgu1kb3q00" path="res://Scenes/GUI/exploration_hud.tscn" id="5_407ja"]
 [ext_resource type="Script" uid="uid://crl403d1ucgts" path="res://Scripts/Player/machine_gun.gd" id="5_e0h6m"]
+[ext_resource type="PackedScene" uid="uid://bx8up0pcuyjcl" path="res://Scenes/Player/RocketLauncher.tscn" id="6_oo4y1"]
+[ext_resource type="PackedScene" uid="uid://cr18qbxcwvakh" path="res://Scenes/Player/PlayerRocket.tscn" id="7_3ppft"]
 [ext_resource type="Script" uid="uid://bys0inom6g7d6" path="res://Scripts/gui/ammunition_hud.gd" id="7_xtmjy"]
 [ext_resource type="Script" uid="uid://dwhgashtwvj61" path="res://Scripts/gui/inventory_display.gd" id="8_lblef"]
+[ext_resource type="Script" uid="uid://bgl042m1cpkeq" path="res://Scripts/gui/hull_display.gd" id="9_407ja"]
+[ext_resource type="PackedScene" uid="uid://d11ksktehbi5b" path="res://Scenes/GUI/GalaxyMap.tscn" id="10_4el7b"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4el7b"]
 blend_mode = 1
@@ -131,13 +135,13 @@ process_material = SubResource("ParticleProcessMaterial_3ppft")
 [node name="WeaponMount" type="Node2D" parent="." unique_id=1440843110]
 position = Vector2(0, -181.545)
 
-[node name="WeaponSprite" type="Sprite2D" parent="WeaponMount" unique_id=1521052135]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("4_lblef")
-
 [node name="MachineGun" type="Node2D" parent="WeaponMount" unique_id=1931820815]
 scale = Vector2(0.1, 0.1)
 script = ExtResource("5_e0h6m")
+
+[node name="WeaponSprite" type="Sprite2D" parent="WeaponMount/MachineGun" unique_id=1521052135]
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("4_lblef")
 
 [node name="Muzzle" type="Marker2D" parent="WeaponMount/MachineGun" unique_id=1606347058]
 position = Vector2(0, -59.32495)
@@ -161,14 +165,18 @@ process_material = SubResource("ParticleProcessMaterial_jh80b")
 position = Vector2(-59, 0)
 
 [node name="MissileMountRight" type="Node2D" parent="." unique_id=1622433223]
-position = Vector2(59, 0)
+position = Vector2(61.27, -5.325)
+
+[node name="RocketLauncher" parent="MissileMountRight" unique_id=522154677 instance=ExtResource("6_oo4y1")]
+scale = Vector2(0.5, 0.5)
+rocket_scene = ExtResource("7_3ppft")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1506537455]
 shape = SubResource("ConvexPolygonShape2D_ekhxt")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=933306371]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.48, 0.48)
 
 [node name="ExplorationHUD" parent="." unique_id=475625092 instance=ExtResource("5_407ja")]
 offset = Vector2(-650, 120)
@@ -192,3 +200,14 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("8_lblef")
+
+[node name="HullIntegrityHUD" type="CanvasLayer" parent="." unique_id=79209240]
+
+[node name="HullDisplay" type="Control" parent="HullIntegrityHUD" unique_id=97611455]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_407ja")
+
+[node name="GalaxyMap" parent="." unique_id=610123436 instance=ExtResource("10_4el7b")]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bx8up0pcuyjcl"]
+
+[ext_resource type="Script" uid="uid://bkjpfiqkjdtmy" path="res://Scripts/Player/rocket_launcher.gd" id="1_ihhob"]
+[ext_resource type="Texture2D" uid="uid://u3q2ic8lh4h3" path="res://Sprites/Player/New/Ship1/Weapons/LoadedVariantR.png" id="2_tw3gj"]
+[ext_resource type="Texture2D" uid="uid://dnsl4nvpn34wr" path="res://Sprites/Player/New/Ship1/Weapons/EmptyVariantR.png" id="3_uggjp"]
+
+[node name="RocketLauncher" type="Node2D" unique_id=522154677]
+script = ExtResource("1_ihhob")
+
+[node name="LoadedVariant" type="Sprite2D" parent="." unique_id=441696027]
+rotation = -1.5707964
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_tw3gj")
+
+[node name="EmptyVariant" type="Sprite2D" parent="." unique_id=398059339]
+position = Vector2(3.295, 0)
+rotation = -1.5707964
+scale = Vector2(0.099, 0.099)
+texture = ExtResource("3_uggjp")
+
+[node name="LaunchPoint" type="Marker2D" parent="." unique_id=1953026193]
+position = Vector2(1.18, -25.75)
