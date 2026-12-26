@@ -43,7 +43,8 @@ func update_detection() -> void:
 	var target_groups: Array[String] = [
 		"exploration_objects",
 		"enemy_motherships",
-		"interception_ships"
+		"interception_ships",
+		"crimson_fighters"
 	]
 
 	for group_name: String in target_groups:
@@ -72,6 +73,8 @@ func update_detection() -> void:
 
 			if target.is_in_group("enemy_motherships"):
 				contact_type = "mothership"
+			elif target.is_in_group("crimson_fighters"):
+				contact_type = "fighter"
 			elif target.is_in_group("interception_ships"):
 				contact_type = "interceptor"
 

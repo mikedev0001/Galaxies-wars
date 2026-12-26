@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://drgtqp1pkf20o"]
+
+[ext_resource type="Script" uid="uid://b5msd56dwniqg" path="res://Scripts/Enemies/Inter/interceptor.gd" id="1_ampm6"]
+[ext_resource type="Texture2D" uid="uid://41a1de61e5ky" path="res://Sprites/Enemy Ships/interceptions/interception1.png" id="2_a8wu7"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_3ppft"]
+points = PackedVector2Array(0, -45, -19, -19, -54, 13, -18, 39, 18, 39, 54, 13, 19, -19)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_twmxi"]
+radius = 350.0
+
+[node name="Interceptor" type="CharacterBody2D" unique_id=389433555]
+script = ExtResource("1_ampm6")
+
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=316130461]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_a8wu7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=613824744]
+shape = SubResource("ConvexPolygonShape2D_3ppft")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=898588476]
+
+[node name="DetectionShape" type="CollisionShape2D" parent="DetectionArea" unique_id=1789359763]
+shape = SubResource("CircleShape2D_twmxi")
+debug_color = Color(0.70196074, 0.03391146, 0, 0.41960785)
+
+[node name="WeaponMount" type="Marker2D" parent="." unique_id=1232570983]
+
+[node name="Muzzle" type="Marker2D" parent="WeaponMount" unique_id=1987921244]
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=343610667]
+one_shot = true

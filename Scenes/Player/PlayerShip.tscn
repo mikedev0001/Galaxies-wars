@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cr18qbxcwvakh" path="res://Scenes/Player/PlayerRocket.tscn" id="7_3ppft"]
 [ext_resource type="Script" uid="uid://bys0inom6g7d6" path="res://Scripts/gui/ammunition_hud.gd" id="7_xtmjy"]
 [ext_resource type="Script" uid="uid://dwhgashtwvj61" path="res://Scripts/gui/inventory_display.gd" id="8_lblef"]
+[ext_resource type="Script" uid="uid://dsbwqk6iatxb1" path="res://Scripts/gui/hud_controller.gd" id="8_twmxi"]
 [ext_resource type="Script" uid="uid://bgl042m1cpkeq" path="res://Scripts/gui/hull_display.gd" id="9_407ja"]
 [ext_resource type="PackedScene" uid="uid://d11ksktehbi5b" path="res://Scenes/GUI/GalaxyMap.tscn" id="10_4el7b"]
 
@@ -175,39 +176,82 @@ rocket_scene = ExtResource("7_3ppft")
 shape = SubResource("ConvexPolygonShape2D_ekhxt")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=933306371]
-zoom = Vector2(0.48, 0.48)
+[node name="HUD" type="CanvasLayer" parent="." unique_id=33629995]
+script = ExtResource("8_twmxi")
 
-[node name="ExplorationHUD" parent="." unique_id=475625092 instance=ExtResource("5_407ja")]
+[node name="ExplorationHUD" parent="HUD" unique_id=475625092 instance=ExtResource("5_407ja")]
 offset = Vector2(-650, 120)
 scale = Vector2(0.8, 0.8)
 transform = Transform2D(0.8, 0, 0, 0.8, -650, 120)
 
-[node name="AmmunitionHUD" type="CanvasLayer" parent="." unique_id=1612635000]
+[node name="AmmunitionHUD" type="CanvasLayer" parent="HUD" unique_id=1612635000]
 
-[node name="AmmoDisplay" type="Control" parent="AmmunitionHUD" unique_id=323789852]
+[node name="AmmoDisplay" type="Control" parent="HUD/AmmunitionHUD" unique_id=323789852]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_xtmjy")
 
-[node name="InventoryHUD" type="CanvasLayer" parent="." unique_id=779361557]
+[node name="InventoryHUD" type="CanvasLayer" parent="HUD" unique_id=779361557]
 
-[node name="InventoryDisplay" type="Control" parent="InventoryHUD" unique_id=1071280520]
+[node name="InventoryDisplay" type="Control" parent="HUD/InventoryHUD" unique_id=1071280520]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("8_lblef")
 
-[node name="HullIntegrityHUD" type="CanvasLayer" parent="." unique_id=79209240]
+[node name="HullIntegrityHUD" type="CanvasLayer" parent="HUD" unique_id=79209240]
 
-[node name="HullDisplay" type="Control" parent="HullIntegrityHUD" unique_id=97611455]
+[node name="HullDisplay" type="Control" parent="HUD/HullIntegrityHUD" unique_id=97611455]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_407ja")
 
-[node name="GalaxyMap" parent="." unique_id=610123436 instance=ExtResource("10_4el7b")]
+[node name="GalaxyMap" parent="HUD" unique_id=610123436 instance=ExtResource("10_4el7b")]
+
+[node name="FailureOverlay" type="Control" parent="HUD" unique_id=227521973]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="HUD/FailureOverlay" unique_id=1728612858]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/FailureOverlay" unique_id=1009359638]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverPanel" type="PanelContainer" parent="HUD/FailureOverlay/CenterContainer" unique_id=1630145907]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel" unique_id=867124713]
+layout_mode = 2
+
+[node name="WarningLabel" type="Label" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=1005677236]
+layout_mode = 2
+
+[node name="StatusMessage" type="Label" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=908654279]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=1442949814]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=1472791510]
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="HUD/FailureOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=1879931352]
+layout_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2034067104]
+zoom = Vector2(0.5, 0.5)

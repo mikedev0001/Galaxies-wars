@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsss5n5ddhg33"
-path="res://.godot/imported/interception3.png-13db6cf4eb54ab326fe7dd09be5280ff.ctex"
+uid="uid://c4epqwuur8nbg"
+path="res://.godot/imported/fighter1.png-40cdb21ea9bc8fd05b5e34344e01f055.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Enemy Ships/interceptions/interception3.png"
-dest_files=["res://.godot/imported/interception3.png-13db6cf4eb54ab326fe7dd09be5280ff.ctex"]
+source_file="res://Sprites/Enemy Ships/fighters/fighter1.png"
+dest_files=["res://.godot/imported/fighter1.png-40cdb21ea9bc8fd05b5e34344e01f055.ctex"]
 
 [params]
 

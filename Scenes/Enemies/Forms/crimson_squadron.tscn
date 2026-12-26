@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://csay2ao0vjbel"]
+
+[ext_resource type="Script" uid="uid://ijd8o04a650x" path="res://Scripts/Enemies/Forms/crimson_squadron.gd" id="1_7bsem"]
+[ext_resource type="PackedScene" uid="uid://dmmhlmu46shys" path="res://Scenes/Enemies/Fighter/fighter.tscn" id="2_c5cln"]
+[ext_resource type="PackedScene" uid="uid://drgtqp1pkf20o" path="res://Scenes/Enemies/Interceptions/interceptor.tscn" id="3_yl0qf"]
+
+[node name="CrimsonSquadron" type="Node2D" unique_id=608073978]
+script = ExtResource("1_7bsem")
+
+[node name="FighterLead" parent="." unique_id=989081714 instance=ExtResource("2_c5cln")]
+
+[node name="FighterLeft" parent="." unique_id=671051472 instance=ExtResource("2_c5cln")]
+
+[node name="FighterRight" parent="." unique_id=808659920 instance=ExtResource("2_c5cln")]
+
+[node name="InterceptorLeft" parent="." unique_id=389433555 instance=ExtResource("3_yl0qf")]
+
+[node name="InterceptorRight" parent="." unique_id=1621653285 instance=ExtResource("3_yl0qf")]

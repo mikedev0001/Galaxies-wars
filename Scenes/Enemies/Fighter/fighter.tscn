@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dmmhlmu46shys"]
+
+[ext_resource type="Script" uid="uid://lupj4rm7wyd1" path="res://Scripts/Enemies/Fighter/fighter.gd" id="1_sljrs"]
+[ext_resource type="Texture2D" uid="uid://c4epqwuur8nbg" path="res://Sprites/Enemy Ships/fighters/fighter1.png" id="2_14m8c"]
+[ext_resource type="Script" uid="uid://dtfcdrcvh6wi2" path="res://Scripts/Enemies/Fighter/fighter_weapon_system.gd" id="3_r8u6r"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_3ppft"]
+points = PackedVector2Array(0.12, -41.845, 71, 0, 71, 18, 46, 31, 27, 40, -27, 40, -42, 30, -65, 16, -65, 0)
+
+[node name="Fighter" type="CharacterBody2D" unique_id=989081714 node_paths=PackedStringArray("ship_sprite")]
+script = ExtResource("1_sljrs")
+ship_sprite = NodePath("ShipSprite")
+
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=1241586334]
+position = Vector2(2.325, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_14m8c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1026811710]
+shape = SubResource("ConvexPolygonShape2D_3ppft")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1735301788]
+
+[node name="WeaponSystem" type="Node2D" parent="." unique_id=1340234177 node_paths=PackedStringArray("muzzle_left_front", "muzzle_left_rear", "muzzle_right_front", "muzzle_right_rear")]
+script = ExtResource("3_r8u6r")
+firing_range = 750.0
+muzzle_left_front = NodePath("MuzzleLeftFront")
+muzzle_left_rear = NodePath("MuzzleLeftRear")
+muzzle_right_front = NodePath("MuzzleRightFront")
+muzzle_right_rear = NodePath("MuzzleRightRear")
+
+[node name="MuzzleLeftFront" type="Marker2D" parent="WeaponSystem" unique_id=607587691]
+position = Vector2(-46.64, -29)
+
+[node name="MuzzleLeftRear" type="Marker2D" parent="WeaponSystem" unique_id=1879909987]
+position = Vector2(-39.945, -29)
+
+[node name="MuzzleRightFront" type="Marker2D" parent="WeaponSystem" unique_id=1161959716]
+position = Vector2(45.52, -29)
+
+[node name="MuzzleRightRear" type="Marker2D" parent="WeaponSystem" unique_id=734676295]
+position = Vector2(52.4, -29)

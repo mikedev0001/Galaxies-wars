@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://cfosspt5ttj6r" path="res://Scripts/World/fine_dust_layer.gd" id="4_fi1t1"]
 [ext_resource type="PackedScene" uid="uid://dud0tpk18pail" path="res://Scenes/DeveloperHUD/DeveloperHUD.tscn" id="6_pehve"]
 [ext_resource type="PackedScene" uid="uid://cwdvaivhglqis" path="res://Scenes/World/AsteroidSystem.tscn" id="7_0u5jo"]
+[ext_resource type="PackedScene" uid="uid://csay2ao0vjbel" path="res://Scenes/Enemies/Forms/crimson_squadron.tscn" id="9_44gkc"]
 [ext_resource type="PackedScene" uid="uid://b5bwhi6xkjr6j" path="res://Scenes/Planets/planet1.tscn" id="9_ekhxt"]
 [ext_resource type="PackedScene" uid="uid://ddb2vidl22uyq" path="res://Scenes/Player/PlayerShip.tscn" id="9_mgbk1"]
+[ext_resource type="Script" uid="uid://b48h5w0wls7vb" path="res://Scripts/Enemies/Forms/crimson_squadron_spawner.gd" id="10_mgbk1"]
 
 [node name="WorldEnvironment2D" type="Node2D" unique_id=767172331]
 
@@ -44,3 +46,11 @@ max_asteroids_per_chunk = 6
 
 [node name="Planet" parent="." unique_id=1129270450 instance=ExtResource("9_ekhxt")]
 position = Vector2(15, -2928)
+
+[node name="CrimsonSquadronSpawner" type="Node2D" parent="." unique_id=1063941490]
+script = ExtResource("10_mgbk1")
+squadron_scene = ExtResource("9_44gkc")
+player_path = NodePath("../PlayerShip")
+
+[node name="CrimsonSquadron" parent="." unique_id=608073978 instance=ExtResource("9_44gkc")]
+position = Vector2(943, -388)

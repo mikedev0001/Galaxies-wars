@@ -11,7 +11,7 @@ extends Area2D
 
 @export_group("Movement")
 @export var speed: float = 850.0
-@export var lifetime: float = 8.0
+@export var lifetime: float = 15.0
 @export var inherit_ship_velocity: bool = true
 
 

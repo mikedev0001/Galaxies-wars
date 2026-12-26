@@ -8,6 +8,8 @@ extends Area2D
 var direction: Vector2 = Vector2.UP
 var remaining_lifetime: float = 0.0
 
+var hit_something: bool = false
+
 
 func _ready() -> void:
 	remaining_lifetime = lifetime
@@ -15,6 +17,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hit_something:
+		return
+
 	global_position += direction * speed * delta
 
 	remaining_lifetime -= delta
@@ -24,18 +29,32 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if hit_something:
+		return
+
+	# Ignore the player.
 	if body.is_in_group("player"):
 		return
 
-	if body.is_in_group("interception_ships"):
+	# Damage Crimson fighters.
+	if body.is_in_group("crimson_fighters"):
 		if body.has_method("take_damage"):
+			hit_something = true
 			body.take_damage(damage)
-
-		queue_free()
+			queue_free()
 		return
 
+	# Damage interception ships.
+	if body.is_in_group("interception_ships"):
+		if body.has_method("take_damage"):
+			hit_something = true
+			body.take_damage(damage)
+			queue_free()
+		return
+
+	# Damage enemy motherships.
 	if body.is_in_group("enemy_motherships"):
 		if body.has_method("take_damage"):
+			hit_something = true
 			body.take_damage(damage)
-
-		queue_free()
+			queue_free()
